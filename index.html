@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Barsha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --accent: #d41438;
+    --gold: #f3e5ab;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at center, #2e0000, #000);
+    color: var(--gold);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Petals */
+.petals {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.petal {
+    position: absolute;
+    background: rgba(212,20,56,0.4);
+    border-radius: 150% 0 150% 0;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-10vh) rotate(0deg); opacity: 1;}
+    100% {transform: translateY(110vh) rotate(360deg); opacity: 0;}
+}
+
+.container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    max-width: 420px;
+    animation: fade 1.2s ease;
+}
+
+.container.active { display: flex; }
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.2rem;
+    color: var(--accent);
+}
+
+p { font-size: 1.05rem; }
+
+button {
+    margin: 12px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: var(--gold);
+}
+
+.yes-btn {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 15px var(--accent);
+}
+
+/* Letter */
+.letter {
+    background: #fff0f0;
+    color: #333;
+    padding: 20px;
+    border-radius: 10px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.4rem;
+    text-align: left;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+/* Polaroid */
+.polaroid {
+    background: #fff;
+    padding: 15px 15px 40px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    width: 80%;
+    color: #333;
+    font-family: 'Great Vibes', cursive;
+}
+
+.polaroid img {
+    width: 100%;
+    border: 1px solid #ddd;
+}
+
+.caption { margin-top: 10px; }
+
+/* Music toggle */
+.music-btn {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    font-size: 1.4rem;
+    cursor: pointer;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="ishqa-ve.mp3" type="audio/mpeg">
+</audio>
+
+<div class="petals" id="petals"></div>
+
+<!-- PAGE 1 -->
+<div class="container active" id="p1">
+    <h1>Do You Love Me?</h1>
+    <p>Be honest… 👀</p>
+    <button class="yes-btn" onclick="go(2)">YES</button>
+    <button onclick="softNo()">NO</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container" id="p2">
+    <h1>A Valentine Note</h1>
+    <p>Just because today feels right…</p>
+    <div style="font-size:5rem; cursor:pointer" onclick="go(3)">💌</div>
+</div>
+
+<!-- LETTER -->
+<div class="container" id="p3">
+    <div class="letter">
+        <p><b>Hey Barsha,</b></p>
+
+        <p>
+        I wanted to do something meaningful today — not loud,
+        not dramatic — just something honest.
+        </p>
+
+        <p>
+        Valentine’s Day isn’t about big promises.
+        It’s about choosing someone in quiet moments,
+        in calm conversations, and in silent understanding.
+        </p>
+
+        <p>
+        I truly admire the way you are — your kindness,
+        your honesty, and the peace you bring.
+        Being around you feels natural, safe, and real.
+        </p>
+
+        <p>
+        I don’t know where this path leads,
+        but I’d like to walk it slowly
+        and see where it goes — without pressure,
+        without expectations.
+        </p>
+
+        <p>
+        Just something sincere… from my heart.
+        </p>
+
+        <p style="text-align:right">Always 🤍</p>
+    </div>
+    <button class="yes-btn" onclick="go(4)">Keep Going ✨</button>
+</div>
+
+<!-- IMAGE PAGES -->
+<div class="container" id="p4">
+    <div class="polaroid">
+        <img src="cats.jpg">
+        <div class="caption">Us? 🥺</div>
+    </div>
+    <button class="yes-btn" onclick="go(5)">Next</button>
+</div>
+
+<div class="container" id="p5">
+    <div class="polaroid">
+        <img src="dog.jpg">
+        <div class="caption">I brought you flowers 💕</div>
+    </div>
+    <button class="yes-btn" onclick="go(6)">Next</button>
+</div>
+
+<div class="container" id="p6">
+    <div class="polaroid">
+        <img src="cat-gift.jpg">
+        <div class="caption">Flowers, chocolates & a surprise 🎁</div>
+    </div>
+    <button class="yes-btn" onclick="go(7)">Next</button>
+</div>
+
+<!-- FINAL -->
+<div class="container" id="p7">
+    <h1>Will You Be My Valentine?</h1>
+    <p>🥺👉👈</p>
+    <button class="yes-btn" onclick="go('end')">YES</button>
+    <button onclick="softNo()">NO</button>
+</div>
+
+<div class="container" id="end">
+    <h1>YAY ❤️</h1>
+    <p>You just made my day.</p>
+    <div style="font-size:3rem">🥰🌹🎉</div>
+</div>
+
+<!-- Music Toggle -->
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+/* Try autoplay (muted first) */
+window.addEventListener("load", () => {
+    music.volume = 0.4;
+    music.muted = true;
+    music.play().then(() => {
+        setTimeout(() => {
+            music.muted = false;
+        }, 800);
+    }).catch(()=>{});
+});
+
+/* Force play on first interaction */
+document.addEventListener("click", () => {
+    music.muted = false;
+    music.play().catch(()=>{});
+}, { once: true });
+
+function toggleMusic(){
+    music.paused ? music.play() : music.pause();
+}
+
+function go(id){
+    document.querySelectorAll('.container').forEach(c=>c.classList.remove('active'));
+    document.getElementById(id==='end'?'end':'p'+id).classList.add('active');
+}
+
+function softNo(){
+    alert("Take your time 🤍");
+}
+
+function petals(n){
+    const p=document.getElementById('petals');
+    for(let i=0;i<n;i++){
+        let d=document.createElement('div');
+        d.className='petal';
+        d.style.left=Math.random()*100+'vw';
+        d.style.width=d.style.height=5+Math.random()*10+'px';
+        d.style.animationDuration=2+Math.random()*3+'s';
+        p.appendChild(d);
+    }
+}
+petals(30);
+</script>
+
+</body>
+          </html>
